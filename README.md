@@ -7,7 +7,8 @@ C# implementations of the Joulemark benchmarks.
 
 ## Contains
 
-- [`tasks/n-body`](tasks/n-body/common), one source for all toolchains
+- [`tasks/n-body`](tasks/n-body/common) and [`tasks/binary-trees`](tasks/binary-trees/common), one source per task for all toolchains
+- [`Directory.Build.props`](Directory.Build.props) and [`Directory.Build.targets`](Directory.Build.targets): build settings of all tasks
 - [`joulemark.yaml`](joulemark.yaml): toolchains, configurations, and tasks
 - [`justfile`](justfile): how to build; [`shared.just`](shared.just) comes from [`.github` templates](https://github.com/joulemark/.github/tree/main/templates)
 
@@ -26,7 +27,7 @@ C# implementations of the Joulemark benchmarks.
 
 ## Status
 
-`n-body` is implemented. Container images and the other tasks are missing.
+`n-body` and `binary-trees` are implemented. Container images and the other tasks are missing.
 
 ## License
 
