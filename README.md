@@ -7,7 +7,7 @@ C# implementations of the Joulemark benchmarks.
 
 ## Contains
 
-- [`n-body`](n-body/common), one source for all toolchains
+- [`tasks/n-body`](tasks/n-body/common), one source for all toolchains
 - [`joulemark.yaml`](joulemark.yaml): toolchains, configurations, and tasks
 - [`justfile`](justfile): how to build; [`shared.just`](shared.just) comes from [`.github` templates](https://github.com/joulemark/.github/tree/main/templates)
 
