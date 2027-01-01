@@ -1,0 +1,18 @@
+#!/bin/sh
+# Check or update the files that come from joulemark/.github templates/.
+set -eu
+base=https://raw.githubusercontent.com/joulemark/.github/main/templates
+files="shared.just scripts/bootstrap scripts/jm.py scripts/shared tests/test_jm.py"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+status=0
+for file in $files; do
+    mkdir -p "$tmp/$(dirname "$file")"
+    curl -fsSL --proto '=https' -o "$tmp/$file" "$base/$file"
+    case ${1:-check} in
+        check) cmp -s "$tmp/$file" "$file" || { echo "shared: $file differs from the template" >&2; status=1; } ;;
+        sync) mkdir -p "$(dirname "$file")" && cp "$tmp/$file" "$file" ;;
+        *) echo "usage: shared [check|sync]" >&2; exit 2 ;;
+    esac
+done
+exit $status

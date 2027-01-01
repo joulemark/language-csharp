@@ -1,0 +1,13 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: joulemark/pipelines/.github/workflows/language-ci.yml@9284674fa50f9d599e4f6f75bc75b6c1a6fe7be0
