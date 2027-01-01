@@ -8,11 +8,11 @@ export NUGET_PACKAGES := root / ".toolchains/cache/nuget"
 
 # _build-<recipe> toolchain path configuration out
 _build-dotnet-jit toolchain path configuration out:
-    .toolchains/dotnet-sdk/dotnet publish "$2/app.csproj" -c Release -f "$1" -o "$4" --artifacts-path "$4/obj"
-    bash scripts/jm.sh runjson "$4" "{{root}}/.toolchains/$1/dotnet" "$4/app.dll"
+    .toolchains/dotnet-sdk/dotnet publish "$2/app.csproj" -c Release -f "$1" -p:TargetFrameworks="$1" -o "$4" --artifacts-path "$4/obj"
+    if test "$1" = netcoreapp1.1; then bash scripts/jm.sh runjson "$4" env "LD_LIBRARY_PATH={{root}}/.toolchains/icu57/usr/lib/x86_64-linux-gnu" "{{root}}/.toolchains/$1/dotnet" "$4/app.dll"; else bash scripts/jm.sh runjson "$4" "{{root}}/.toolchains/$1/dotnet" "$4/app.dll"; fi
 
 lint: lint-shared
-    .toolchains/dotnet-sdk/dotnet build tasks/n-body/common/app.csproj -f net11.0 --artifacts-path out/lint
+    .toolchains/dotnet-sdk/dotnet build tasks/n-body/common/app.csproj -f net11.0 -p:TargetFrameworks=net11.0 --artifacts-path out/lint
 
 test:
     bash tests/test_jm.sh

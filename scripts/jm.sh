@@ -70,7 +70,7 @@ install_toolchain() { # ident
         echo "$ident: using system $command $found" >&2
         return 0
     fi
-    [[ $kind == archive ]] || fail "$ident: unknown install kind"
+    [[ $kind == archive || $kind == deb ]] || fail "$ident: unknown install kind"
     target=$(inside "$ROOT/.toolchains" "$ident")
     url=$(spec_of "$ident" url)
     sum=$(spec_of "$ident" sha512)
@@ -83,7 +83,11 @@ install_toolchain() { # ident
     echo "$ident: downloading" >&2
     curl -fsSL --proto '=https' --max-time 600 -o "$archive" "$url"
     echo "$sum  $archive" | sha512sum -c --status || { rm -f -- "$archive"; fail "$ident: checksum mismatch"; }
-    tar -xf "$archive" -C "$target" --no-same-owner
+    if [[ $kind == deb ]]; then
+        dpkg-deb -x "$archive" "$target" # unpacks only; no maintainer scripts run
+    else
+        tar -xf "$archive" -C "$target" --no-same-owner
+    fi
     rm -f -- "$archive"
     printf '%s' "$sum" >"$target/.installed"
 }
