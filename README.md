@@ -18,7 +18,7 @@ C# implementations of the Joulemark benchmarks.
 
 ## Usage
 
-- `just install` installs the pinned toolchains: .NET 11, .NET 10, and .NET Core 3.1, downloaded into `.toolchains/`. It needs `just` 1.60.0.
+- `just install` installs the pinned toolchains: .NET Core 1.1 to .NET 11 (13 versions), downloaded into `.toolchains/`; 1.1 also gets a private ICU 57. Versions that are no longer maintained must only run this repository's code. It needs `just` 1.60.0.
 - `just list` prints all combinations as JSON.
 - `just build n-body <variant>` and `just validate n-body <variant>` build and check one combination.
 - `just commit-lint` checks commit subjects against Conventional Commits.

@@ -6,6 +6,11 @@ toolchains:
     install: archive
     url: https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.101/dotnet-sdk-11.0.101-linux-x64.tar.gz
     sha512: 295c0ef8402bc44557afca3ec502aae5cff0fd3b0311e3aa617b15b04d5346bec039012c109fc27f116ab4db2b96f3af0846d72b38dfc5fd7d1aa2c0fc2d6c06
+  # .NET Core 1.1 needs ICU 57 and has no invariant globalization mode. Unmaintained; used for 1.1 only.
+  icu57:
+    install: deb
+    url: https://archive.debian.org/debian/pool/main/i/icu/libicu57_57.1-6+deb9u4_amd64.deb
+    sha512: 15533994441fc119b0e4bdc8bfb034b5ab6cf54ffb67955c6aac235d8b67dbfa08d1e5651fa29cf64e5f883b826a26d68987cd89326981f3b790da2d37624bdf
   net11.0:
     install: archive
     url: https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.1/dotnet-runtime-11.0.1-linux-x64.tar.gz
@@ -16,13 +21,63 @@ toolchains:
     url: https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.16/dotnet-runtime-10.0.16-linux-x64.tar.gz
     sha512: b4cd850a1a2e35254220372ee825feca202df3f51d869c14e7b98ea348ee125c3bbc4f6fa41270f73041d3a167cac2010f148aa2e3070c7791eeb75ad706265d
     needs: [dotnet-sdk]
+  net9.0:
+    install: archive
+    url: https://builds.dotnet.microsoft.com/dotnet/Runtime/9.0.23/dotnet-runtime-9.0.23-linux-x64.tar.gz
+    sha512: 6a80895a9f43d36ff95ee79103b6006d803d2aae9d82c6df14962e6ad2e7f8843bf31b9440baa9d44a3d931b805698d3944f8a5573dac2f33e339a55cf2cd370
+    needs: [dotnet-sdk]
+  net8.0:
+    install: archive
+    url: https://builds.dotnet.microsoft.com/dotnet/Runtime/8.0.34/dotnet-runtime-8.0.34-linux-x64.tar.gz
+    sha512: 3949c533b04b0f2b8ed7f6a595409806857891de07eca5ff2795c3ffecc5c373c8977ce296ea1124cef0890f8afeb3365a3bb8514d11a91ba79adb5c47c27ddb
+    needs: [dotnet-sdk]
+  net7.0:
+    install: archive
+    url: https://builds.dotnet.microsoft.com/dotnet/Runtime/7.0.20/dotnet-runtime-7.0.20-linux-x64.tar.gz
+    sha512: 87855297338555a7b577d7e314e5dbf2c2350f8c867a489cd1e535634bad5c123a1871464d37fc9421837ff5d426c2eadecbe0f60bbf3fd32bc2461f47790a40
+    needs: [dotnet-sdk]
+  net6.0:
+    install: archive
+    url: https://builds.dotnet.microsoft.com/dotnet/Runtime/6.0.36/dotnet-runtime-6.0.36-linux-x64.tar.gz
+    sha512: afb6018fcabec468ccd7ae2f1131d8c9de7f4de7645b8f0c223efbbdbfdc515fb0642a399ebfe372c02044416c4cae463c9c802cd156b9da4181efff0e33ee94
+    needs: [dotnet-sdk]
+  net5.0:
+    install: archive
+    url: https://builds.dotnet.microsoft.com/dotnet/Runtime/5.0.17/dotnet-runtime-5.0.17-linux-x64.tar.gz
+    sha512: a9c4784930a977abbc42aff1337dda06ec588c1ec4769a59f9fcab4d5df4fc9efe65f8e61e5433db078f67a94ea2dfe870c32c482a50d4c16283ffacacff4261
+    needs: [dotnet-sdk]
   netcoreapp3.1:
     install: archive
     url: https://builds.dotnet.microsoft.com/dotnet/Runtime/3.1.32/dotnet-runtime-3.1.32-linux-x64.tar.gz
     sha512: a1de9bbc3d2e3a4f5f52b7742c678b182a58a724d36232997511e390027044d60144a7e010a29d6ee016ec91f2911daef28ac5712a827fff8bdde73314b7e002
     needs: [dotnet-sdk]
+  netcoreapp3.0:
+    install: archive
+    url: https://builds.dotnet.microsoft.com/dotnet/Runtime/3.0.3/dotnet-runtime-3.0.3-linux-x64.tar.gz
+    sha512: 3d1f0ba2f293f43e087a8940a0f4736561f43b9f28bc5beda79a61f887e258543aea4dc71e88414a7c6e271dcda984a989afb62fc659a72223707a179cdde9c5
+    needs: [dotnet-sdk]
+  netcoreapp2.2:
+    install: archive
+    url: https://builds.dotnet.microsoft.com/dotnet/Runtime/2.2.8/dotnet-runtime-2.2.8-linux-x64.tar.gz
+    sha512: b818557b0090ec047be0fb2e5ffee212e23e8417e1b0164f455e3a880bf5b94967dc4c86d6ed82397af9acc1f7415674904f6225a1abff85d28d2a6d5de8073b
+    needs: [dotnet-sdk]
+  netcoreapp2.1:
+    install: archive
+    url: https://builds.dotnet.microsoft.com/dotnet/Runtime/2.1.30/dotnet-runtime-2.1.30-linux-x64.tar.gz
+    sha512: b7433c9f03f7363759a044b50d8cca9486cfe402fdf62163696ba6a172e9839a140553e3d3298bb75c89dda2f6f4bec294847411f3fc2796fa4881a2b01a7178
+    needs: [dotnet-sdk]
+  netcoreapp2.0:
+    install: archive
+    url: https://builds.dotnet.microsoft.com/dotnet/Runtime/2.0.9/dotnet-runtime-2.0.9-linux-x64.tar.gz
+    sha512: 2b49b24ef712fbfc056e0fda95ff18037b4ec938ca8bb41f4c336b6a50870e922f5093684ac92c4bb8e1155b03c36d132d7f90817793f31c9ade5267fff6629a
+    needs: [dotnet-sdk]
+  netcoreapp1.1:
+    install: archive
+    url: https://builds.dotnet.microsoft.com/dotnet/Runtime/1.1.13/dotnet-debian.9-x64.1.1.13.tar.gz
+    sha512: 4f238a83d522e7d97a0e8dc575f78cdbe7b5b3759f0a01588a71cdd8bfc9d02a299a42c77288e1abeced9c541b988378c3d300f959760ff85b5cff9426ac46d3
+    needs: [dotnet-sdk, icu57]
 configurations:
   release: { mode: jit, flags: release, gc: workstation, cores: single }
 tasks:
   n-body:
-    - { form: common, path: tasks/n-body/common, recipe: dotnet-jit, toolchains: [net11.0, net10.0, netcoreapp3.1], configurations: [release] }
+    - { form: common, path: tasks/n-body/common, recipe: dotnet-jit, toolchains: [net11.0, net10.0, net9.0, net8.0, net7.0, net6.0, net5.0, netcoreapp3.1, netcoreapp3.0, netcoreapp2.2, netcoreapp2.1, netcoreapp2.0, netcoreapp1.1], configurations: [release] }
