@@ -31,9 +31,16 @@ validate task variant size="S":
 image variant:
     @echo "image: not implemented yet" >&2; exit 1
 
-# Run everything that CI runs for a pull request
-ci: lint test
+# Build and validate every registered combination in size S
+verify:
     bash scripts/jm.sh ci
+
+# Check commit subjects, and PR_TITLE if set, against Conventional Commits
+commit-lint base="origin/main" head="HEAD":
+    bash scripts/commit-lint.sh "$1" "$2"
+
+# Run everything that CI runs for a pull request
+ci: lint test verify
 
 # Check the scripts, the folder layout, and that the files from joulemark/.github templates/ are unchanged
 lint-shared:

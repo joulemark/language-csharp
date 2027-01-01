@@ -71,6 +71,11 @@ expect fail "unknown configuration" expand
 write_registry 'a;b' common release
 expect fail "unsafe task name in the registry" expand
 
+lint_title() { cd "$here" && PR_TITLE=$1 bash scripts/commit-lint.sh HEAD HEAD; }
+expect pass "conventional title" lint_title "feat(c)!: add a task"
+expect fail "title without a type" lint_title "add a task"
+expect fail "unknown type" lint_title "feature: add a task"
+
 if ((failures)); then
     echo "$failures test(s) failed" >&2
     exit 1
