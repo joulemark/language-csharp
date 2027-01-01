@@ -4,28 +4,28 @@ set positional-arguments
 
 # Install all pinned toolchains, or only those one variant needs, into .toolchains/
 install variant="":
-    sh scripts/bootstrap
-    python3 -I scripts/jm.py install "$1"
+    bash scripts/bootstrap.sh
+    bash scripts/jm.sh install "$1"
 
 # Remove only what `install` added
 uninstall variant="":
-    python3 -I scripts/jm.py uninstall "$1"
+    bash scripts/jm.sh uninstall "$1"
 
 # Print all registered combinations as JSON
 list:
-    python3 -I scripts/jm.py list
+    bash scripts/jm.sh list
 
 # Build one combination into out/<task>/<variant>/
 build task variant:
-    python3 -I scripts/jm.py build "$1" "$2"
+    bash scripts/jm.sh build "$1" "$2"
 
 # Run one combination without measuring it
 run task variant size="S":
-    python3 -I scripts/jm.py run "$1" "$2" "$3"
+    bash scripts/jm.sh run "$1" "$2" "$3"
 
 # Compare the output with the checks of the task
 validate task variant size="S":
-    python3 -I scripts/jm.py validate "$1" "$2" "$3"
+    bash scripts/jm.sh validate "$1" "$2" "$3"
 
 # Build the container image of a toolchain
 image variant:
@@ -33,13 +33,14 @@ image variant:
 
 # Run everything that CI runs for a pull request
 ci: lint test
-    python3 -I scripts/jm.py ci
+    bash scripts/jm.sh ci
 
-# Check the folder layout and that the files from joulemark/.github templates/ are unchanged
+# Check the scripts, the folder layout, and that the files from joulemark/.github templates/ are unchanged
 lint-shared:
-    python3 -I scripts/jm.py layout
-    sh scripts/shared check
+    bash scripts/jm.sh layout
+    .toolchains/shellcheck/shellcheck -x scripts/*.sh tests/*.sh
+    bash scripts/shared.sh check
 
 # Update the files that come from joulemark/.github templates/
 sync-shared:
-    sh scripts/shared sync
+    bash scripts/shared.sh sync
