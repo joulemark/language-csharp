@@ -1,0 +1,28 @@
+language: csharp
+samples:
+  commit: 4b87815352ec62815f2e2f604bf12c07281c5302
+toolchains:
+  dotnet-sdk:
+    install: archive
+    url: https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.101/dotnet-sdk-11.0.101-linux-x64.tar.gz
+    sha512: 295c0ef8402bc44557afca3ec502aae5cff0fd3b0311e3aa617b15b04d5346bec039012c109fc27f116ab4db2b96f3af0846d72b38dfc5fd7d1aa2c0fc2d6c06
+  net11.0:
+    install: archive
+    url: https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.1/dotnet-runtime-11.0.1-linux-x64.tar.gz
+    sha512: 9fab9a585caf3b67338603403e9ba766fa886da51b1bf6ddb73fab1a4d435defbee99f760405fc93f6c8f824a91c9e0f2d51d8c965db032eb3779e7923c5ae7d
+    needs: [dotnet-sdk]
+  net10.0:
+    install: archive
+    url: https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.16/dotnet-runtime-10.0.16-linux-x64.tar.gz
+    sha512: b4cd850a1a2e35254220372ee825feca202df3f51d869c14e7b98ea348ee125c3bbc4f6fa41270f73041d3a167cac2010f148aa2e3070c7791eeb75ad706265d
+    needs: [dotnet-sdk]
+  netcoreapp3.1:
+    install: archive
+    url: https://builds.dotnet.microsoft.com/dotnet/Runtime/3.1.32/dotnet-runtime-3.1.32-linux-x64.tar.gz
+    sha512: a1de9bbc3d2e3a4f5f52b7742c678b182a58a724d36232997511e390027044d60144a7e010a29d6ee016ec91f2911daef28ac5712a827fff8bdde73314b7e002
+    needs: [dotnet-sdk]
+configurations:
+  release: { mode: jit, flags: release, gc: workstation, cores: single }
+tasks:
+  n-body:
+    - { form: common, path: n-body/common, recipe: dotnet-jit, toolchains: [net11.0, net10.0, netcoreapp3.1], configurations: [release] }

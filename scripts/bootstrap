@@ -1,0 +1,12 @@
+#!/bin/sh
+# Download the pinned yq used to read joulemark.yaml.
+set -eu
+url=https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_linux_amd64
+sum=6e92be74575f4a03255b0aff9f7fcba37071a26c955387d4f62ca21ed4e190e9
+dir=.toolchains/yq
+echo "$sum  $dir/yq" | sha256sum -c --status 2>/dev/null && exit 0
+mkdir -p "$dir"
+curl -fsSL --proto '=https' -o "$dir/yq.download" "$url"
+echo "$sum  $dir/yq.download" | sha256sum -c --status || { echo "bootstrap: checksum mismatch for yq" >&2; exit 1; }
+chmod +x "$dir/yq.download"
+mv "$dir/yq.download" "$dir/yq"
