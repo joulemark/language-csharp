@@ -81,3 +81,5 @@ configurations:
 tasks:
   n-body:
     - { form: common, path: tasks/n-body/common, recipe: dotnet-jit, toolchains: [net11.0, net10.0, net9.0, net8.0, net7.0, net6.0, net5.0, netcoreapp3.1, netcoreapp3.0, netcoreapp2.2, netcoreapp2.1, netcoreapp2.0, netcoreapp1.1], configurations: [release] }
+  binary-trees:
+    - { form: common, path: tasks/binary-trees/common, recipe: dotnet-jit, toolchains: [net11.0, net10.0, net9.0, net8.0, net7.0, net6.0, net5.0, netcoreapp3.1, netcoreapp3.0, netcoreapp2.2, netcoreapp2.1, netcoreapp2.0, netcoreapp1.1], configurations: [release] }

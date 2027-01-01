@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Settings: Directory.Build.props and Directory.Build.targets at the repository root. -->
+</Project>

@@ -1,35 +1,3 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <OutputType>Exe</OutputType>
-    <TargetFrameworks>netcoreapp1.1;netcoreapp2.0;netcoreapp2.1;netcoreapp2.2;netcoreapp3.0;netcoreapp3.1;net5.0;net6.0;net7.0;net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
-    <AssemblyName>app</AssemblyName>
-    <!-- One language version for the common source on every target. -->
-    <LangVersion>8.0</LangVersion>
-    <UseAppHost>false</UseAppHost>
-    <InvariantGlobalization>true</InvariantGlobalization>
-    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <CheckEolTargetFramework>false</CheckEolTargetFramework>
-  </PropertyGroup>
-  <!-- Up to 2.2, build against the latest patch; the default is the vulnerable first release. -->
-  <PropertyGroup Condition="'$(TargetFramework)' == 'netcoreapp1.1'">
-    <RuntimeFrameworkVersion>1.1.13</RuntimeFrameworkVersion>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(TargetFramework)' == 'netcoreapp2.0'">
-    <RuntimeFrameworkVersion>2.0.9</RuntimeFrameworkVersion>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(TargetFramework)' == 'netcoreapp2.1'">
-    <RuntimeFrameworkVersion>2.1.30</RuntimeFrameworkVersion>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(TargetFramework)' == 'netcoreapp2.2'">
-    <RuntimeFrameworkVersion>2.2.8</RuntimeFrameworkVersion>
-  </PropertyGroup>
-  <!-- 1.1 only. Builds pass -p:TargetFrameworks=<tfm>, so each build restores just its own version. -->
-  <PropertyGroup Condition="'$(TargetFrameworks)' == 'netcoreapp1.1'">
-    <!-- Even the last patch is reported as vulnerable (GHSA-7mfr-774f-w5r9) and will not be fixed. Warn only. -->
-    <WarningsNotAsErrors>NU1903</WarningsNotAsErrors>
-  </PropertyGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'netcoreapp1.1'">
-    <!-- Patched version of a vulnerable dependency of the 1.1 libraries. -->
-    <PackageReference Include="System.Text.RegularExpressions" Version="4.3.1" />
-  </ItemGroup>
+  <!-- Settings: Directory.Build.props and Directory.Build.targets at the repository root. -->
 </Project>

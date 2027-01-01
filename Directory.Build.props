@@ -1,0 +1,19 @@
+<Project>
+  <!-- Build settings of all tasks. Builds pass -p:TargetFrameworks=<tfm>, so each build restores only its own version. -->
+  <PropertyGroup>
+    <TargetFrameworks>netcoreapp1.1;netcoreapp2.0;netcoreapp2.1;netcoreapp2.2;netcoreapp3.0;netcoreapp3.1;net5.0;net6.0;net7.0;net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>app</AssemblyName>
+    <!-- One language version for the common source on every target. -->
+    <LangVersion>8.0</LangVersion>
+    <UseAppHost>false</UseAppHost>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+
+  <!-- 1.1 only: even the last patch is reported as vulnerable (GHSA-7mfr-774f-w5r9) and will not be fixed. Warn only. -->
+  <PropertyGroup Condition="'$(TargetFrameworks)' == 'netcoreapp1.1'">
+    <WarningsNotAsErrors>NU1903</WarningsNotAsErrors>
+  </PropertyGroup>
+</Project>

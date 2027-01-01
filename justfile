@@ -12,7 +12,7 @@ _build-dotnet-jit toolchain path configuration out:
     if test "$1" = netcoreapp1.1; then bash scripts/jm.sh runjson "$4" env "LD_LIBRARY_PATH={{root}}/.toolchains/icu57/usr/lib/x86_64-linux-gnu" "{{root}}/.toolchains/$1/dotnet" "$4/app.dll"; else bash scripts/jm.sh runjson "$4" "{{root}}/.toolchains/$1/dotnet" "$4/app.dll"; fi
 
 lint: lint-shared
-    .toolchains/dotnet-sdk/dotnet build tasks/n-body/common/app.csproj -f net11.0 -p:TargetFrameworks=net11.0 --artifacts-path out/lint
+    for task in tasks/*/common; do .toolchains/dotnet-sdk/dotnet build "$task/app.csproj" -f net11.0 -p:TargetFrameworks=net11.0 --artifacts-path "out/lint/$(basename "$(dirname "$task")")" || exit 1; done
 
 test:
     bash tests/test_jm.sh
