@@ -209,6 +209,34 @@ numbers_equal() { # actual-file expected-file tolerance
         END { exit (bad || lines != expected) ? 1 : 0 }' "$1" "$2"
 }
 
+# Compare two JSON documents; key order and whitespace do not matter.
+json_equal() { # actual-file expected-file check-json
+    jq_ -ne --slurpfile actual "$1" --slurpfile expected "$2" --argjson check "$3" '
+        def drop($pointer):
+            ($pointer | split("/")[1:] | map(gsub("~1"; "/") | gsub("~0"; "~"))) as $parts
+            | . as $doc
+            | (reduce $parts[] as $part ([];
+                . as $path | $doc | getpath($path) | type as $type
+                | $path + [if $type == "array" then ($part | tonumber) else $part end])) as $path
+            | delpaths([$path]);
+        def same($a; $b; $tolerance):
+            ($a | type) == ($b | type)
+            and if ($a | type) == "object" then
+                    ($a | keys) == ($b | keys) and all($a | keys[]; same($a[.]; $b[.]; $tolerance))
+                elif ($a | type) == "array" then
+                    ($a | length) == ($b | length) and all(range($a | length); same($a[.]; $b[.]; $tolerance))
+                elif ($a | type) == "number" and $tolerance > 0 then
+                    ($a - $b | fabs) as $d | ($d | isnan | not) and $d <= $tolerance
+                else $a == $b
+                end;
+        if ($actual | length) != 1 or ($expected | length) != 1 then false
+        else
+            (reduce ($check.ignore // [])[] as $p ($actual[0]; drop($p))) as $a
+            | (reduce ($check.ignore // [])[] as $p ($expected[0]; drop($p))) as $b
+            | same($a; $b; $check.tolerance // 0)
+        end' >/dev/null
+}
+
 run_check() { # check-json
     local source type data expected sum
     source=$(field "$1" source)
@@ -226,7 +254,11 @@ run_check() { # check-json
             expected=$(inside "$FOLDER" "$(field "$1" expected)")
             numbers_equal "$data" "$expected" "$(field "$1" tolerance)"
             ;;
-        *) fail "check type not supported yet: $type" ;;
+        json)
+            expected=$(inside "$FOLDER" "$(field "$1" expected)")
+            json_equal "$data" "$expected" "$1"
+            ;;
+        *) fail "unknown check type: $type" ;;
     esac
 }
 

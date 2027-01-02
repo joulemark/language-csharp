@@ -76,6 +76,24 @@ expect pass "conventional title" lint_title "feat(c)!: add a task"
 expect fail "title without a type" lint_title "add a task"
 expect fail "unknown type" lint_title "feature: add a task"
 
+json_case() { # pass|fail description actual check
+    printf '%s\n' "$3" >"$tmp/actual"
+    expect "$1" "$2" json_equal "$tmp/actual" "$tmp/expected" "$4"
+}
+ROOT=$here
+printf '{"a":1,"b":[1.5,"x"],"time":3}\n' >"$tmp/expected"
+json_case pass "json ignores key order" '{"time":3,"b":[1.5,"x"],"a":1}' '{}'
+json_case fail "json value differs" '{"a":2,"b":[1.5,"x"],"time":3}' '{}'
+json_case fail "json missing key" '{"a":1,"b":[1.5,"x"]}' '{}'
+json_case fail "json array order" '{"a":1,"b":["x",1.5],"time":3}' '{}'
+json_case fail "json string instead of number" '{"a":"1","b":[1.5,"x"],"time":3}' '{}'
+json_case pass "json within tolerance" '{"a":1,"b":[1.5000001,"x"],"time":3}' '{"tolerance":1e-3}'
+json_case fail "json NaN with tolerance" '{"a":nan,"b":[1.5,"x"],"time":3}' '{"tolerance":1e-3}'
+json_case pass "json ignored pointer" '{"a":1,"b":[1.5,"x"],"time":9}' '{"ignore":["/time"]}'
+json_case fail "json two documents" '{"a":1,"b":[1.5,"x"],"time":3} {}' '{}'
+json_case fail "json invalid" '{"a":1,' '{}'
+json_case fail "json empty output" '' '{}'
+
 if ((failures)); then
     echo "$failures test(s) failed" >&2
     exit 1
