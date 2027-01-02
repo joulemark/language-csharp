@@ -99,4 +99,4 @@ The description contains:
 
 - Never commit secrets, personal data, or customer data. Test data is synthetic.
 - Code from a pull request does not run on the measurement machine.
-- Do not report vulnerabilities in a public issue. [Report it privately in the `.github` repository](https://github.com/joulemark/.github/security/advisories/new) and name this repository.
+- Do not report vulnerabilities in a public issue. Use "Report a vulnerability" under the "Security" tab of the repository.
