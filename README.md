@@ -10,6 +10,7 @@ C# implementations of the Joulemark benchmarks.
 - [`tasks/n-body`](tasks/n-body/common) and [`tasks/binary-trees`](tasks/binary-trees/common), one source per task for all toolchains
 - [`Directory.Build.props`](Directory.Build.props) and [`Directory.Build.targets`](Directory.Build.targets): build settings of all tasks
 - [`joulemark.yaml`](joulemark.yaml): toolchains, configurations, and tasks
+- [Contributing guide](CONTRIBUTING.md)
 - [`justfile`](justfile): how to build; [`shared.just`](shared.just) comes from [`.github` templates](https://github.com/joulemark/.github/tree/main/templates)
 
 ## Does not contain
